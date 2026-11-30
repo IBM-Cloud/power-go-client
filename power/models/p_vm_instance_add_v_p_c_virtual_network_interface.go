@@ -4,6 +4,7 @@ package models
 
 import (
 	"context"
+	"encoding/json"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
@@ -17,9 +18,8 @@ import (
 // swagger:model PVMInstanceAddVPCVirtualNetworkInterface
 type PVMInstanceAddVPCVirtualNetworkInterface struct {
 
-	// Bandwidth in Gbps for the network interface. Valid range is 1 to 100. Default is 1.
-	// Maximum: 100
-	// Minimum: 1
+	// Bandwidth in Gbps for the network interface. One of 1, 5, 10, 25, 50, 75, 100. Default is 1.
+	// Enum: [1,5,10,25,50,75,100]
 	Bandwidth int64 `json:"bandwidth,omitempty"`
 
 	// CRN of the VPC Virtual Network Interface to attach.
@@ -45,16 +45,33 @@ func (m *PVMInstanceAddVPCVirtualNetworkInterface) Validate(formats strfmt.Regis
 	return nil
 }
 
+var pVmInstanceAddVPCVirtualNetworkInterfaceTypeBandwidthPropEnum []any
+
+func init() {
+	var res []int64
+	if err := json.Unmarshal([]byte(`[1,5,10,25,50,75,100]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		pVmInstanceAddVPCVirtualNetworkInterfaceTypeBandwidthPropEnum = append(pVmInstanceAddVPCVirtualNetworkInterfaceTypeBandwidthPropEnum, v)
+	}
+}
+
+// prop value enum
+func (m *PVMInstanceAddVPCVirtualNetworkInterface) validateBandwidthEnum(path, location string, value int64) error {
+	if err := validate.EnumCase(path, location, value, pVmInstanceAddVPCVirtualNetworkInterfaceTypeBandwidthPropEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (m *PVMInstanceAddVPCVirtualNetworkInterface) validateBandwidth(formats strfmt.Registry) error {
 	if typeutils.IsZero(m.Bandwidth) { // not required
 		return nil
 	}
 
-	if err := validate.MinimumInt("bandwidth", "body", m.Bandwidth, 1, false); err != nil {
-		return err
-	}
-
-	if err := validate.MaximumInt("bandwidth", "body", m.Bandwidth, 100, false); err != nil {
+	// value enum
+	if err := m.validateBandwidthEnum("bandwidth", "body", m.Bandwidth); err != nil {
 		return err
 	}
 

@@ -235,6 +235,8 @@ type ClientService interface {
 
 // PcloudCloudinstancesVolumesFlashCopyMappingsGet gets a list of flashcopy mappings of a given volume.
 //
+// Note: For a boot volume that is not enabled for Global Replication Services (GRS), the system automatically removes the FlashCopy mapping when the background copy completes. The API method then returns an empty list. An empty list is expected and does not indicate an error. For a boot volume that is enabled for GRS, the FlashCopy relationship remains synchronized as part of the replication workflow, so the API method continues to return the copy progress.
+//
 // This endpoint is subject to rate-limiting policies to ensure platform stability.
 // Rate Limit: 1000 requests per 60 seconds (subject to overall rate limit)
 // Scope: Tracked by user session (bearer token)
@@ -257,6 +259,8 @@ func (a *Client) PcloudCloudinstancesVolumesFlashCopyMappingsGet(params *PcloudC
 }
 
 // PcloudCloudinstancesVolumesFlashCopyMappingsGetContext gets a list of flashcopy mappings of a given volume.
+//
+// Note: For a boot volume that is not enabled for Global Replication Services (GRS), the system automatically removes the FlashCopy mapping when the background copy completes. The API method then returns an empty list. An empty list is expected and does not indicate an error. For a boot volume that is enabled for GRS, the FlashCopy relationship remains synchronized as part of the replication workflow, so the API method continues to return the copy progress.
 //
 // This endpoint is subject to rate-limiting policies to ensure platform stability.
 // Rate Limit: 1000 requests per 60 seconds (subject to overall rate limit)
