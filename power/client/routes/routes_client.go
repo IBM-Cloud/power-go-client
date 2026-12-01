@@ -92,10 +92,10 @@ type ClientService interface {
 	// V1RoutesReportGetContext get the route report for a workspace.
 	V1RoutesReportGetContext(ctx context.Context, params *V1RoutesReportGetParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*V1RoutesReportGetOK, error)
 
-	// V1RoutesRouteSwitchEnabled atomically enable one network route and disable another route in the same region and in the same account this is useful for failover situations where users only need to call this API instead of two separate p u t API calls to enable and disable the routes.
+	// V1RoutesRouteSwitchEnabled atomically enable one network route and disable another route in the same region and in the same account.
 	V1RoutesRouteSwitchEnabled(params *V1RoutesRouteSwitchEnabledParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*V1RoutesRouteSwitchEnabledOK, error)
 
-	// V1RoutesRouteSwitchEnabledContext atomically enable one network route and disable another route in the same region and in the same account this is useful for failover situations where users only need to call this API instead of two separate p u t API calls to enable and disable the routes.
+	// V1RoutesRouteSwitchEnabledContext atomically enable one network route and disable another route in the same region and in the same account.
 	V1RoutesRouteSwitchEnabledContext(ctx context.Context, params *V1RoutesRouteSwitchEnabledParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*V1RoutesRouteSwitchEnabledOK, error)
 
 	SetTransport(transport runtime.ContextualTransport)
@@ -551,7 +551,9 @@ func (a *Client) V1RoutesReportGetContext(ctx context.Context, params *V1RoutesR
 	panic(msg)
 }
 
-// V1RoutesRouteSwitchEnabled atomicallies enable one network route and disable another route in the same region and in the same account this is useful for failover situations where users only need to call this API instead of two separate p u t API calls to enable and disable the routes.
+// V1RoutesRouteSwitchEnabled atomicallies enable one network route and disable another route in the same region and in the same account.
+//
+// This is useful for failover situations where users only need to call this API instead of two separate PUT API calls to enable and disable the routes.
 //
 // This endpoint is subject to rate-limiting policies to ensure platform stability.
 // Rate Limit: 150 requests per 60 seconds (subject to overall rate limit)
@@ -574,7 +576,9 @@ func (a *Client) V1RoutesRouteSwitchEnabled(params *V1RoutesRouteSwitchEnabledPa
 	return a.V1RoutesRouteSwitchEnabledContext(ctx, params, authInfo, opts...)
 }
 
-// V1RoutesRouteSwitchEnabledContext atomicallies enable one network route and disable another route in the same region and in the same account this is useful for failover situations where users only need to call this API instead of two separate p u t API calls to enable and disable the routes.
+// V1RoutesRouteSwitchEnabledContext atomicallies enable one network route and disable another route in the same region and in the same account.
+//
+// This is useful for failover situations where users only need to call this API instead of two separate PUT API calls to enable and disable the routes.
 //
 // This endpoint is subject to rate-limiting policies to ensure platform stability.
 // Rate Limit: 150 requests per 60 seconds (subject to overall rate limit)
