@@ -20,6 +20,13 @@ type DatacenterLocation struct {
 	// Example: dal
 	CloudRegion string `json:"cloudRegion,omitempty"`
 
+	// The private (service endpoint) URL of the Datacenter location region.
+	// Automation should read this attribute from the response in each user session
+	// and not build the URL from the region or location. It is omitted when no private URL is available.
+	//
+	// Example: https://private.us-south.power-iaas.cloud.ibm.com
+	PrivateURL string `json:"privateUrl,omitempty"`
+
 	// The Datacenter location region zone
 	// Required: true
 	Region *string `json:"region"`
