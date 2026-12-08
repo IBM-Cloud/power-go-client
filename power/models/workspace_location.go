@@ -16,6 +16,13 @@ import (
 // swagger:model WorkspaceLocation
 type WorkspaceLocation struct {
 
+	// The private (service endpoint) URL of the Workspace location region.
+	// Automation should read this attribute from the response in each user session
+	// and not build the URL from the region or location. It is omitted when no private URL is available.
+	//
+	// Example: https://private.us-south.power-iaas.cloud.ibm.com
+	PrivateURL string `json:"privateUrl,omitempty"`
+
 	// The Workspace location region zone
 	// Required: true
 	Region *string `json:"region"`
