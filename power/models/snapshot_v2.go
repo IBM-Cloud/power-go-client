@@ -4,6 +4,7 @@ package models
 
 import (
 	"context"
+	"encoding/json"
 	stderrors "errors"
 	"strconv"
 
@@ -32,6 +33,10 @@ type SnapshotV2 struct {
 	// Format: date-time
 	CompletionDate *strfmt.DateTime `json:"completionDate,omitempty"`
 
+	// Timestamp when the compliance mode cooling period expires, after which the snapshot cannot be unlocked
+	// Format: date-time
+	CoolingPeriodExpiry *strfmt.DateTime `json:"coolingPeriodExpiry,omitempty"`
+
 	// List of copy volumes created for the zonal or regional instance snapshot. Valid only for a zonal and regional instance snapshots.
 	CopyVolumes []*CopyVolume `json:"copyVolumes,omitempty"`
 
@@ -46,9 +51,20 @@ type SnapshotV2 struct {
 	// Description of the PVM instance snapshot with a maximum of 255 characters allowed.
 	Description string `json:"description,omitempty"`
 
+	// Whether the snapshot is currently locked
+	IsLocked bool `json:"isLocked,omitempty"`
+
 	// Last Update Date
 	// Format: date-time
 	LastUpdateDate *strfmt.DateTime `json:"lastUpdateDate,omitempty"`
+
+	// Lock mode of the snapshot (governance, compliance, or none)
+	// Enum: ["none","governance","compliance"]
+	LockMode string `json:"lockMode,omitempty"`
+
+	// Timestamp until which the snapshot is locked
+	// Format: date-time
+	LockedUntil *strfmt.DateTime `json:"lockedUntil,omitempty"`
 
 	// Name of the PVM instance snapshot
 	// Required: true
@@ -103,6 +119,10 @@ func (m *SnapshotV2) Validate(formats strfmt.Registry) error {
 		res = append(res, err)
 	}
 
+	if err := m.validateCoolingPeriodExpiry(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateCopyVolumes(formats); err != nil {
 		res = append(res, err)
 	}
@@ -116,6 +136,14 @@ func (m *SnapshotV2) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateLastUpdateDate(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateLockMode(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateLockedUntil(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -163,6 +191,18 @@ func (m *SnapshotV2) validateCompletionDate(formats strfmt.Registry) error {
 	}
 
 	if err := validate.FormatOf("completionDate", "body", "date-time", m.CompletionDate.String(), formats); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *SnapshotV2) validateCoolingPeriodExpiry(formats strfmt.Registry) error {
+	if typeutils.IsZero(m.CoolingPeriodExpiry) { // not required
+		return nil
+	}
+
+	if err := validate.FormatOf("coolingPeriodExpiry", "body", "date-time", m.CoolingPeriodExpiry.String(), formats); err != nil {
 		return err
 	}
 
@@ -241,6 +281,63 @@ func (m *SnapshotV2) validateLastUpdateDate(formats strfmt.Registry) error {
 	}
 
 	if err := validate.FormatOf("lastUpdateDate", "body", "date-time", m.LastUpdateDate.String(), formats); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+var snapshotV2TypeLockModePropEnum []any
+
+func init() {
+	var res []string
+	if err := json.Unmarshal([]byte(`["none","governance","compliance"]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		snapshotV2TypeLockModePropEnum = append(snapshotV2TypeLockModePropEnum, v)
+	}
+}
+
+const (
+
+	// SnapshotV2LockModeNone captures enum value "none"
+	SnapshotV2LockModeNone string = "none"
+
+	// SnapshotV2LockModeGovernance captures enum value "governance"
+	SnapshotV2LockModeGovernance string = "governance"
+
+	// SnapshotV2LockModeCompliance captures enum value "compliance"
+	SnapshotV2LockModeCompliance string = "compliance"
+)
+
+// prop value enum
+func (m *SnapshotV2) validateLockModeEnum(path, location string, value string) error {
+	if err := validate.EnumCase(path, location, value, snapshotV2TypeLockModePropEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *SnapshotV2) validateLockMode(formats strfmt.Registry) error {
+	if typeutils.IsZero(m.LockMode) { // not required
+		return nil
+	}
+
+	// value enum
+	if err := m.validateLockModeEnum("lockMode", "body", m.LockMode); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *SnapshotV2) validateLockedUntil(formats strfmt.Registry) error {
+	if typeutils.IsZero(m.LockedUntil) { // not required
+		return nil
+	}
+
+	if err := validate.FormatOf("lockedUntil", "body", "date-time", m.LockedUntil.String(), formats); err != nil {
 		return err
 	}
 

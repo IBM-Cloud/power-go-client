@@ -98,6 +98,12 @@ type ClientService interface {
 	// PcloudV2CloudinstancesSnapshotsGetallContext list all p VM instance v2 snapshots for this cloud instance.
 	PcloudV2CloudinstancesSnapshotsGetallContext(ctx context.Context, params *PcloudV2CloudinstancesSnapshotsGetallParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*PcloudV2CloudinstancesSnapshotsGetallOK, error)
 
+	// PcloudV2CloudinstancesSnapshotsLock lock extend or unlock a v2 snapshot.
+	PcloudV2CloudinstancesSnapshotsLock(params *PcloudV2CloudinstancesSnapshotsLockParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*PcloudV2CloudinstancesSnapshotsLockOK, error)
+
+	// PcloudV2CloudinstancesSnapshotsLockContext lock extend or unlock a v2 snapshot.
+	PcloudV2CloudinstancesSnapshotsLockContext(ctx context.Context, params *PcloudV2CloudinstancesSnapshotsLockParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*PcloudV2CloudinstancesSnapshotsLockOK, error)
+
 	SetTransport(transport runtime.ContextualTransport)
 }
 
@@ -623,6 +629,81 @@ func (a *Client) PcloudV2CloudinstancesSnapshotsGetallContext(ctx context.Contex
 	//
 	// safeguard: normally, in the absence of a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for pcloud.v2.cloudinstances.snapshots.getall: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+// PcloudV2CloudinstancesSnapshotsLock locks extend or unlock a v2 snapshot.
+//
+// This endpoint is subject to rate-limiting policies to ensure platform stability.
+// Rate Limit: 150 requests per 60 seconds (subject to overall rate limit)
+// Scope: Tracked by user session (bearer token)
+// Pacing & Recovery: If requests temporarily exceed the allowance, further requests will be rejected for up to 300 seconds.
+// .
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.PcloudV2CloudinstancesSnapshotsLockContext] instead.
+func (a *Client) PcloudV2CloudinstancesSnapshotsLock(params *PcloudV2CloudinstancesSnapshotsLockParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*PcloudV2CloudinstancesSnapshotsLockOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.PcloudV2CloudinstancesSnapshotsLockContext(ctx, params, authInfo, opts...)
+}
+
+// PcloudV2CloudinstancesSnapshotsLockContext locks extend or unlock a v2 snapshot.
+//
+// This endpoint is subject to rate-limiting policies to ensure platform stability.
+// Rate Limit: 150 requests per 60 seconds (subject to overall rate limit)
+// Scope: Tracked by user session (bearer token)
+// Pacing & Recovery: If requests temporarily exceed the allowance, further requests will be rejected for up to 300 seconds.
+// .
+//
+// Do not use the deprecated [PcloudV2CloudinstancesSnapshotsLockParams.Context] with this method: it would be ignored.
+func (a *Client) PcloudV2CloudinstancesSnapshotsLockContext(ctx context.Context, params *PcloudV2CloudinstancesSnapshotsLockParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*PcloudV2CloudinstancesSnapshotsLockOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewPcloudV2CloudinstancesSnapshotsLockParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "pcloud.v2.cloudinstances.snapshots.lock",
+		Method:             "POST",
+		PathPattern:        "/pcloud/v2/cloud-instances/{cloud_instance_id}/snapshots/{snapshot_id}/lock",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http"},
+		Params:             params,
+		Reader:             &PcloudV2CloudinstancesSnapshotsLockReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*PcloudV2CloudinstancesSnapshotsLockOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+
+	// no default response is defined.
+	//
+	// safeguard: normally, in the absence of a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for pcloud.v2.cloudinstances.snapshots.lock: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
