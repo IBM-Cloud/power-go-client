@@ -6,7 +6,7 @@ require (
 	github.com/IBM/go-sdk-core/v5 v5.25.5
 	github.com/IBM/platform-services-go-sdk v0.103.4
 	github.com/apparentlymart/go-cidr v1.1.1
-	github.com/go-openapi/errors v0.22.9
+	github.com/go-openapi/errors v0.23.0
 	github.com/go-openapi/runtime v0.32.4
 	github.com/go-openapi/strfmt v0.28.2
 	github.com/go-openapi/swag v0.23.1
