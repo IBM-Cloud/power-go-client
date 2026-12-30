@@ -10,10 +10,10 @@ require (
 	github.com/go-openapi/runtime v0.33.3
 	github.com/go-openapi/strfmt v0.27.5
 	github.com/go-openapi/swag v0.23.1
-	github.com/go-openapi/swag/conv v0.29.2
-	github.com/go-openapi/swag/jsonutils v0.29.2
+	github.com/go-openapi/swag/conv v0.31.0
+	github.com/go-openapi/swag/jsonutils v0.31.0
 	github.com/go-openapi/swag/stringutils v0.29.2
-	github.com/go-openapi/swag/typeutils v0.29.2
+	github.com/go-openapi/swag/typeutils v0.31.0
 	github.com/go-openapi/validate v1.0.0
 	github.com/stretchr/testify v1.12.1
 )
@@ -32,7 +32,7 @@ require (
 	github.com/go-openapi/swag/fileutils v0.29.2 // indirect
 	github.com/go-openapi/swag/loading v0.29.1 // indirect
 	github.com/go-openapi/swag/mangling v0.29.1 // indirect
-	github.com/go-openapi/swag/pools v0.29.2 // indirect
+	github.com/go-openapi/swag/pools v0.31.0 // indirect
 	github.com/go-openapi/swag/yamlutils v0.29.1 // indirect
 	github.com/go-playground/locales v0.14.2 // indirect
 	github.com/go-playground/universal-translator v0.18.2 // indirect
