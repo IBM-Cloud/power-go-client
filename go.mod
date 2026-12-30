@@ -13,7 +13,7 @@ require (
 	github.com/go-openapi/swag/conv v0.29.2
 	github.com/go-openapi/swag/jsonutils v0.29.2
 	github.com/go-openapi/swag/stringutils v0.29.2
-	github.com/go-openapi/swag/typeutils v0.29.2
+	github.com/go-openapi/swag/typeutils v0.31.0
 	github.com/go-openapi/validate v1.0.0
 	github.com/stretchr/testify v1.12.1
 )
