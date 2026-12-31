@@ -8,7 +8,7 @@ require (
 	github.com/apparentlymart/go-cidr v1.1.1
 	github.com/go-openapi/errors v0.23.0
 	github.com/go-openapi/runtime v0.32.4
-	github.com/go-openapi/strfmt v0.28.2
+	github.com/go-openapi/strfmt v0.29.0
 	github.com/go-openapi/swag v0.23.1
 	github.com/go-openapi/swag/conv v0.29.2
 	github.com/go-openapi/swag/jsonutils v0.29.2
@@ -38,7 +38,7 @@ require (
 	github.com/go-playground/locales v0.14.2 // indirect
 	github.com/go-playground/universal-translator v0.18.2 // indirect
 	github.com/go-playground/validator/v10 v10.30.5 // indirect
-	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
+	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/hashicorp/go-cleanhttp v0.5.2 // indirect
 	github.com/hashicorp/go-retryablehttp v0.7.8 // indirect
